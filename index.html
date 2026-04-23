@@ -6,6 +6,7 @@
   <title>Custom Bathroom Renovations in Oakville | Swiftbath</title>
   <meta name="description" content="Oakville's trusted bathroom renovation specialists. Swiftbath Custom Renovation delivers stunning, lasting bathroom remodels on time and on budget." />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -192,15 +193,11 @@
     .section-header .section-body { max-width: 520px; margin: 0 auto; }
     .services-showcase {
       max-width: 1100px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: center;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
     }
     .services-col { display: flex; flex-direction: column; gap: 28px; }
-    .services-center-img {
-      width: 280px;
-    }
-    .services-center-img img { width: 100%; border-radius: 20px; display: block; }
     .service-item { display: flex; gap: 14px; align-items: flex-start; }
-    .service-item.right { flex-direction: row-reverse; text-align: right; }
+    .service-item.right { flex-direction: row; text-align: left; }
     .service-item-icon {
       width: 44px; height: 44px; border-radius: 8px;
       background: var(--white); border: 1px solid rgba(0,86,179,0.2);
@@ -209,73 +206,6 @@
     }
     .service-item-text h4 { font-size: 0.9rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
     .service-item-text p { color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
-
-    /* ── GOOGLE REVIEWS ─────────────────────────────── */
-    .reviews {
-      padding: 100px 6%;
-      background: linear-gradient(rgba(0,30,80,0.88), rgba(0,30,80,0.88)),
-        url('[REVIEWS_BG_IMAGE_URL]') center/cover no-repeat fixed;
-    }
-    .reviews-header { text-align: center; margin-bottom: 56px; }
-    .reviews-header .section-title { color: var(--white); }
-    .google-rating {
-      display: flex; align-items: center; justify-content: center;
-      gap: 14px; margin-top: 20px; flex-wrap: wrap;
-    }
-    .google-logo {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 1rem; font-weight: 700; color: var(--white);
-    }
-    .google-logo .g  { color: #4285F4; } .google-logo .o1 { color: #EA4335; }
-    .google-logo .o2 { color: #FBBC05; } .google-logo .g2 { color: #34A853; }
-    .google-logo .l  { color: #EA4335; } .google-logo .e  { color: #4285F4; }
-    .rating-score { font-size: 2.4rem; font-weight: 800; color: var(--white); letter-spacing: -0.03em; }
-    .rating-stars { color: #FBBC05; font-size: 1.3rem; letter-spacing: 2px; }
-    .rating-count { font-size: 0.82rem; color: rgba(255,255,255,0.6); }
-    .reviews-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px; max-width: 1100px; margin: 0 auto 40px;
-    }
-    .review-card {
-      background: rgba(0,30,80,0.6); border-radius: 20px; padding: 28px;
-      border: 1px solid rgba(56,189,248,0.2);
-    }
-    .review-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .reviewer-avatar {
-      width: 42px; height: 42px; border-radius: 50%; background: var(--gold);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--white); font-weight: 700; font-size: 1rem; flex-shrink: 0;
-    }
-    .reviewer-name { font-weight: 600; font-size: 0.9rem; color: var(--white); }
-    .reviewer-date { font-size: 0.76rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
-    .review-stars { color: #FBBC05; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 10px; }
-    .review-card p { color: rgba(255,255,255,0.8); font-size: 0.88rem; line-height: 1.7; font-style: italic; }
-    .reviews-cta { text-align: center; }
-
-    /* ── BOOKING FORM ───────────────────────────────── */
-    .booking { background: var(--cream); padding: 100px 6%; }
-    .booking-inner { max-width: 800px; margin: 0 auto; }
-    .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
-    .booking-grid .full { grid-column: 1 / -1; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label {
-      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; color: var(--dark);
-    }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      padding: 13px 16px; border: 1.5px solid #DDD; border-radius: 12px;
-      font-family: 'Poppins', sans-serif; font-size: 0.9rem; color: var(--text);
-      background: var(--white); transition: border-color 0.2s; outline: none;
-    }
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus { border-color: var(--gold); }
-    .form-group textarea { resize: vertical; min-height: 120px; }
-    .form-submit { margin-top: 8px; }
-    .form-submit .btn { width: 100%; padding: 15px; font-size: 0.9rem; }
-    .form-note { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 12px; }
 
     /* ── FOOTER ─────────────────────────────────────── */
     footer { background: #003170; padding: 64px 6% 28px; }
@@ -351,8 +281,6 @@
       .nav-right { display: none; }
       .hamburger { display: flex; }
       .services-showcase { grid-template-columns: 1fr; }
-      .services-center-img { display: none; }
-      .service-item.right { flex-direction: row; text-align: left; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 600px) {
@@ -375,19 +303,11 @@
   <ul class="nav-links">
     <li><a href="#who">About Us</a></li>
     <li><a href="#services">Services</a></li>
-    <li>
-      <a href="#services">Bathroom Types ▾</a>
-      <ul class="nav-dropdown">
-        <li><a href="#services">Walk-in Showers</a></li>
-        <li><a href="#services">Vanities &amp; Fixtures</a></li>
-        <li><a href="#services">Tile &amp; Flooring</a></li>
-      </ul>
-    </li>
-    <li><a href="#booking">Contact Us</a></li>
+    <li><a href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Contact Us</a></li>
   </ul>
   <div class="nav-right">
-    <a class="nav-phone" href="tel:5555555555">555-555-5555</a>
-    <a class="btn btn-gold" href="#booking">Free Consultation</a>
+    <a class="nav-phone" href="tel:6479308562">(647) 930-8562</a>
+    <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Free Consultation</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Open menu">
     <span></span><span></span><span></span>
@@ -399,14 +319,11 @@
   <ul>
     <li><a href="#who" class="mob-link">About Us</a></li>
     <li><a href="#services" class="mob-link">Services</a></li>
-    <li><a href="#services" class="mob-link">Walk-in Showers</a></li>
-    <li><a href="#services" class="mob-link">Vanities &amp; Fixtures</a></li>
-    <li><a href="#services" class="mob-link">Tile &amp; Flooring</a></li>
-    <li><a href="#booking" class="mob-link">Contact Us</a></li>
+    <li><a href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;" class="mob-link">Contact Us</a></li>
   </ul>
   <div class="mobile-cta">
-    <a class="btn btn-gold" href="#booking">Free Consultation</a>
-    <a class="btn btn-dark" href="tel:5555555555">555-555-5555</a>
+    <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Free Consultation</a>
+    <a class="btn btn-dark" href="tel:6479308562">(647) 930-8562</a>
   </div>
 </div>
 
@@ -416,10 +333,10 @@
   <div class="hero-content">
     <span class="hero-tag">Oakville's Trusted Bathroom Renovation Specialists</span>
     <h1>Custom Bathroom Renovation Services in <span>Oakville</span></h1>
-    <p>From spa-inspired master ensuites to full bathroom overhauls, we craft spaces that blend luxury, function, and lasting craftsmanship. Serving Oakville.</p>
+    <p>Custom bathroom renovations in Oakville, built to last and designed to impress.</p>
     <div class="hero-btns">
-      <a class="btn btn-gold" href="#booking">Free Consultation</a>
-      <a class="btn btn-outline-gold" href="tel:[PHONE_DIGITS]">Call [PHONE]</a>
+      <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Free Consultation</a>
+      <a class="btn btn-outline-gold" href="tel:6479308562">Call (647) 930-8562</a>
     </div>
   </div>
   <div class="hero-scroll">
@@ -450,7 +367,7 @@
   <div class="who-content">
     <span class="section-tag">Who We Are</span>
     <h2 class="section-title">Oakville's Bathroom Renovation Experts</h2>
-    <p class="section-body">Swiftbath Custom Renovation of Oakville has been transforming bathrooms in Oakville for over [N] years. We're a locally owned team of skilled tradespeople who take pride in delivering stunning, long-lasting renovations on time and on budget.</p>
+    <p class="section-body">Swiftbath Custom Renovation of Oakville transforms bathrooms across Oakville. We're a locally owned team of skilled tradespeople who take pride in delivering stunning, long-lasting renovations on time and on budget.</p>
     <p class="section-body">Whether you're dreaming of a spa-inspired ensuite or a clean, modern guest bath, we handle every detail from design to final walkthrough.</p>
     <div class="who-features">
       <div class="who-feature">
@@ -510,10 +427,6 @@
         </div>
       </div>
     </div>
-    <!-- Center image -->
-    <div class="services-center-img">
-      <img src="[SERVICES_IMAGE_URL]" alt="" />
-    </div>
     <!-- Right column -->
     <div class="services-col">
       <div class="service-item">
@@ -543,80 +456,6 @@
 
 <!-- ── GOOGLE REVIEWS ───────────────────────────────── -->
 
-<!-- ── BOOKING FORM ─────────────────────────────────── -->
-<section class="booking" id="booking">
-  <div class="booking-inner">
-    <div class="section-header">
-      <span class="section-tag">Get Started</span>
-      <h2 class="section-title">Book Your Free Consultation</h2>
-      <p class="section-body">Fill out the form below and our team will be in touch within 24 hours to schedule your free, no-obligation consultation.</p>
-    </div>
-    <form action="[FORM_ACTION_URL]" method="post">
-      <div class="booking-grid">
-        <div class="form-group">
-          <label>Name</label>
-          <input type="text" name="name" placeholder="Your name" required />
-        </div>
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input type="tel" name="phone" placeholder="555-555-5555" required />
-        </div>
-        <div class="form-group">
-          <label>Email Address</label>
-          <input type="email" name="email" placeholder="you@email.com" required />
-        </div>
-        <div class="form-group">
-          <label>Project Type</label>
-          <select name="project_type" id="projectType" required>
-            <option value="">Select a project type...</option>
-            <option>Full Bathroom Renovation</option>
-            <option>Walk-in Shower Conversion</option>
-            <option>Bathtub Refinishing / Reglazing</option>
-            <option>Vanity &amp; Fixture Upgrade</option>
-            <option>Tile &amp; Flooring</option>
-            <option>Ensuite or Basement Bath</option>
-            <option>Accessibility Renovations</option>
-            <option>Plumbing Rough-in</option>
-            <option>Not Sure Yet</option>
-            <option value="Other">Other</option>
-          </select>
-          <input type="text" name="project_type_other" id="projectTypeOther" placeholder="Please describe your project..." style="display:none; margin-top:10px;" />
-        </div>
-        <div class="form-group">
-          <label>Budget Range</label>
-          <select name="budget">
-            <option value="">Select a budget range...</option>
-            <option>Under $5,000</option>
-            <option>$5,000 – $10,000</option>
-            <option>$10,000 – $20,000</option>
-            <option>$20,000 – $40,000</option>
-            <option>$40,000+</option>
-            <option>Not Sure Yet</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>Timeline</label>
-          <select name="timeline">
-            <option value="">When do you want to start?</option>
-            <option>ASAP</option>
-            <option>Within 1 Month</option>
-            <option>1 – 3 Months</option>
-            <option>3 – 6 Months</option>
-            <option>Just Exploring</option>
-          </select>
-        </div>
-        <div class="form-group full">
-          <label>Your Message</label>
-          <textarea name="message" placeholder="Any other details about your project..."></textarea>
-        </div>
-        <div class="form-group full form-submit">
-          <button type="submit" class="btn btn-gold">Request Free Consultation</button>
-          <p class="form-note">We respect your privacy. Your information will never be shared.</p>
-        </div>
-      </div>
-    </form>
-  </div>
-</section>
 
 <!-- ── FOOTER ──────────────────────────────────────── -->
 <footer>
@@ -639,13 +478,13 @@
       <h4>Company</h4>
       <ul>
         <li><a href="#who">About Us</a></li>
-        <li><a href="#booking">Contact</a></li>
+        <li><a href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Contact</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h4>Contact Us</h4>
-      <div class="footer-contact-item"><span class="contact-icon">📞</span><span>555-555-5555</span></div>
-      <div class="footer-contact-item"><span class="contact-icon">📧</span><span>[EMAIL]</span></div>
+      <div class="footer-contact-item"><span class="contact-icon">📞</span><span>(647) 930-8562</span></div>
+      <div class="footer-contact-item"><span class="contact-icon">📧</span><span>info@swiftbath.ca</span></div>
       <div class="footer-contact-item"><span class="contact-icon">📍</span><span>Oakville, ON</span></div>
     </div>
   </div>
@@ -675,12 +514,6 @@
   window.addEventListener('touchmove', (e) => { if (baDragging) baSetPos(e.touches[0].clientX); });
   window.addEventListener('touchend', () => baDragging = false);
 
-  document.getElementById('projectType').addEventListener('change', function() {
-    const other = document.getElementById('projectTypeOther');
-    other.style.display = this.value === 'Other' ? 'block' : 'none';
-    other.required = this.value === 'Other';
-  });
-
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
 
@@ -696,5 +529,6 @@
     });
   });
 </script>
+<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 </body>
 </html>
