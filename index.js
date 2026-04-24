@@ -97,5 +97,24 @@ app.post('/telegram', async (req, res) => {
   res.sendStatus(200);
 });
 
+// ── Missed call → Telegram notification ──
+app.post('/missed-call', async (req, res) => {
+  const status = req.body.DialCallStatus;
+  const from   = req.body.From;
+
+  if (status === 'no-answer' || status === 'busy' || status === 'failed') {
+    try {
+      await tg('sendMessage', {
+        chat_id: TELEGRAM_CHAT_ID,
+        text: `📵 Missed call from ${from} — call them back!`,
+      });
+    } catch (err) {
+      console.error('Missed call notification error:', err.message);
+    }
+  }
+
+  res.type('text/xml').send('<Response></Response>');
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`SwiftBath bridge running on port ${PORT}`));
