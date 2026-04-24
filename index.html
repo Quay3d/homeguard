@@ -4,9 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom Bathroom Renovations in Oakville | Swiftbath</title>
-  <meta name="description" content="Oakville's trusted bathroom renovation specialists. Swiftbath Custom Renovation delivers stunning, lasting bathroom remodels on time and on budget." />
+  <meta name="description" content="Custom bathroom renovations in Oakville, Ontario. Swiftbath delivers stunning, lasting bathroom remodels on time and on budget." />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Swiftbath Custom Renovation of Oakville",
+    "description": "Oakville's trusted bathroom renovation specialists delivering stunning, lasting bathroom remodels on time and on budget.",
+    "url": "https://swiftbath.ca",
+    "telephone": "+16479308562",
+    "email": "info@swiftbath.ca",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Oakville",
+      "addressRegion": "ON",
+      "addressCountry": "CA"
+    },
+    "areaServed": "Oakville, ON",
+    "serviceType": ["Bathroom Renovation", "Walk-in Shower Conversion", "Vanity Installation", "Tile & Flooring", "Accessibility Renovation", "Ensuite Renovation"]
+  }
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -95,7 +114,7 @@
       /* Replace URL with your hero image */
       background:
         linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.72)),
-        url('Main_Img.jpg') center/cover no-repeat;
+        url('Main_Img.png') center/cover no-repeat;
     }
     .hero-content { position: relative; z-index: 2; max-width: 760px; }
     .hero-tag {
@@ -133,6 +152,60 @@
       border-radius: 50%; z-index: -1;
     }
     .who-content { flex: 1; min-width: 280px; }
+
+    /* ── GALLERY ────────────────────────────────────── */
+    .gallery { padding: 100px 6%; background: var(--light); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .gallery-card {
+      position: relative; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 4/3; cursor: pointer;
+      background: linear-gradient(135deg, var(--cream), #c8e6fa);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px;
+      border: 1.5px solid rgba(0,86,179,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .gallery-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,86,179,0.15); }
+    .gallery-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .gallery-placeholder-icon { font-size: 2rem; opacity: 0.4; }
+    .gallery-placeholder-label {
+      font-size: 0.78rem; font-weight: 600; color: var(--dark);
+      opacity: 0.5; letter-spacing: 0.05em; text-transform: uppercase; text-align: center; padding: 0 12px;
+    }
+    .gallery-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,30,80,0.7) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.2s;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+    .gallery-card:hover .gallery-card-overlay { opacity: 1; }
+    .gallery-card-overlay span { color: #fff; font-size: 0.82rem; font-weight: 600; }
+    @media (max-width: 768px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+    /* ── LIGHTBOX ───────────────────────────────────── */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw; max-height: 88vh; border-radius: 12px;
+      object-fit: contain; box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      color: #fff; font-size: 2rem; cursor: pointer; line-height: 1;
+      opacity: 0.7; transition: opacity 0.2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
 
     /* ── BEFORE / AFTER SLIDER ──────────────────────── */
     .ba-slider {
@@ -213,7 +286,7 @@
       display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px;
       padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.07);
     }
-    .footer-logo-img { width: 360px; height: auto; display: block; margin-bottom: 14px; }
+    .footer-logo-img { width: min(360px, 100%); height: auto; display: block; margin-bottom: 14px; }
     .footer-logo { font-size: 1rem; font-weight: 800; color: var(--white); margin-bottom: 14px; letter-spacing: -0.01em; }
     .footer-logo span { color: var(--gold); }
     .footer-desc { color: rgba(255,255,255,0.45); font-size: 0.84rem; line-height: 1.75; }
@@ -225,16 +298,6 @@
     .contact-icon { color: var(--gold); flex-shrink: 0; }
     .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; flex-wrap: wrap; gap: 10px; }
     .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
-    .footer-socials { display: flex; gap: 10px; }
-    .social-btn {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.12);
-      display: flex; align-items: center; justify-content: center;
-      color: rgba(255,255,255,0.4); font-size: 0.78rem;
-      text-decoration: none; transition: all 0.2s;
-    }
-    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
-
     /* ── HAMBURGER ──────────────────────────────────── */
     .hamburger {
       display: none; flex-direction: column; justify-content: center;
@@ -303,11 +366,11 @@
   <ul class="nav-links">
     <li><a href="#who">About Us</a></li>
     <li><a href="#services">Services</a></li>
-    <li><a href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Contact Us</a></li>
+    <li><a href="#footer">Contact Us</a></li>
   </ul>
   <div class="nav-right">
     <a class="nav-phone" href="tel:6479308562">(647) 930-8562</a>
-    <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Free Consultation</a>
+    <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Book a Free Consultation</a>
   </div>
   <button class="hamburger" id="hamburger" aria-label="Open menu">
     <span></span><span></span><span></span>
@@ -319,10 +382,10 @@
   <ul>
     <li><a href="#who" class="mob-link">About Us</a></li>
     <li><a href="#services" class="mob-link">Services</a></li>
-    <li><a href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;" class="mob-link">Contact Us</a></li>
+    <li><a href="#footer" class="mob-link">Contact Us</a></li>
   </ul>
   <div class="mobile-cta">
-    <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Free Consultation</a>
+    <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Book a Free Consultation</a>
     <a class="btn btn-dark" href="tel:6479308562">(647) 930-8562</a>
   </div>
 </div>
@@ -331,11 +394,11 @@
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-content">
-    <span class="hero-tag">Oakville's Trusted Bathroom Renovation Specialists</span>
+    <span class="hero-tag">Trusted Bathroom Renovation Contractors in Oakville, Ontario</span>
     <h1>Custom Bathroom Renovation Services in <span>Oakville</span></h1>
-    <p>Custom bathroom renovations in Oakville, built to last and designed to impress.</p>
+    <p>Oakville homeowners trust us for on-time, on-budget bathroom transformations.</p>
     <div class="hero-btns">
-      <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Free Consultation</a>
+      <a class="btn btn-gold" href="" onclick="Calendly.initPopupWidget({url:'https://calendly.com/jsaddler00/30min'});return false;">Book a Free Consultation</a>
       <a class="btn btn-outline-gold" href="tel:6479308562">Call (647) 930-8562</a>
     </div>
   </div>
@@ -357,7 +420,7 @@
 <section class="who" id="who">
   <div class="ba-slider" id="baSlider">
     <img class="ba-img" src="after.png" alt="After bathroom renovation" />
-    <img class="ba-img ba-img-before" src="Main_Img.jpg" alt="Before bathroom renovation" id="baBeforeImg" />
+    <img class="ba-img ba-img-before" src="Main_Img.png" alt="Before bathroom renovation" id="baBeforeImg" />
     <div class="ba-divider" id="baDivider">
       <div class="ba-circle">&#9664;&#9654;</div>
     </div>
@@ -367,8 +430,8 @@
   <div class="who-content">
     <span class="section-tag">Who We Are</span>
     <h2 class="section-title">Oakville's Bathroom Renovation Experts</h2>
-    <p class="section-body">Swiftbath Custom Renovation of Oakville transforms bathrooms across Oakville. We're a locally owned team of skilled tradespeople who take pride in delivering stunning, long-lasting renovations on time and on budget.</p>
-    <p class="section-body">Whether you're dreaming of a spa-inspired ensuite or a clean, modern guest bath, we handle every detail from design to final walkthrough.</p>
+    <p class="section-body">Swiftbath Custom Renovation is a locally owned team of skilled tradespeople specializing in modern bathroom renovations across Oakville, Ontario. We take pride in delivering stunning, long-lasting results on time and on budget.</p>
+    <p class="section-body">Whether you're dreaming of a spa-inspired ensuite or a clean, functional guest bath, our bathroom renovation contractors handle every detail from design to final walkthrough.</p>
     <div class="who-features">
       <div class="who-feature">
         <div class="who-feature-icon">✓</div>
@@ -400,7 +463,7 @@
   <div class="section-header">
     <span class="section-tag">What We Offer</span>
     <h2 class="section-title">Our Services</h2>
-    <p class="section-body">We specialize in high-end bathroom renovations for Oakville homeowners, with quality craftsmanship at every step.</p>
+    <p class="section-body">From custom bathroom renovations in Oakville to walk-in shower conversions and accessibility upgrades, we deliver quality craftsmanship at every step.</p>
   </div>
   <div class="services-showcase">
     <!-- Left column -->
@@ -454,15 +517,79 @@
   </div>
 </section>
 
+<!-- ── GALLERY ───────────────────────────────────────── -->
+<section class="gallery" id="gallery">
+  <div class="section-header">
+    <span class="section-tag">Our Work</span>
+    <h2 class="section-title">Recent Projects</h2>
+    <p class="section-body">A look at some of the bathrooms we've transformed for Oakville homeowners.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-card">
+      <img src="fbr.png" alt="Full bathroom renovation - Oakville" />
+      <div class="gallery-card-overlay"><span>Full Bathroom Renovation</span></div>
+    </div>
+    <div class="gallery-card">
+      <img src="wis.png" alt="Walk-in shower conversion - Oakville" />
+      <div class="gallery-card-overlay"><span>Walk-in Shower Conversion</span></div>
+    </div>
+    <div class="gallery-card">
+      <img src="vanity.png" alt="Vanity and fixture upgrade - Oakville bathroom renovation" />
+      <div class="gallery-card-overlay"><span>Vanity & Fixture Upgrade</span></div>
+    </div>
+    <div class="gallery-card">
+      <img src="tiling.png" alt="Tile and flooring - Oakville bathroom renovation" />
+      <div class="gallery-card-overlay"><span>Tile & Flooring</span></div>
+    </div>
+
+    <div class="gallery-card">
+      <img src="basement.png" alt="Ensuite and basement bath renovation - Oakville" />
+      <div class="gallery-card-overlay"><span>Ensuite & Basement Bath</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ── GOOGLE REVIEWS ───────────────────────────────── -->
 
 
+<!-- ── FAQ ────────────────────────────────────────── -->
+<section style="padding: 100px 6%; background: var(--white);">
+  <div style="max-width: 760px; margin: 0 auto;">
+    <div class="section-header">
+      <span class="section-tag">Common Questions</span>
+      <h2 class="section-title">FAQ</h2>
+    </div>
+    <div id="faq" style="display: flex; flex-direction: column; gap: 16px; margin-top: 40px;">
+      <details style="border: 1.5px solid rgba(0,86,179,0.15); border-radius: 14px; padding: 20px 24px;">
+        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--dark); cursor: pointer; list-style: none;">How long does a bathroom renovation take in Oakville?</summary>
+        <p style="margin-top: 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.7;">Most full bathroom renovations take 1 to 3 weeks depending on scope. Smaller updates like vanity replacements or tile work can be completed in a few days. We give you a clear timeline before any work begins.</p>
+      </details>
+      <details style="border: 1.5px solid rgba(0,86,179,0.15); border-radius: 14px; padding: 20px 24px;">
+        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--dark); cursor: pointer; list-style: none;">How much does a bathroom renovation cost in Oakville?</summary>
+        <p style="margin-top: 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.7;">Costs vary based on the size and scope of the project. Mid-range refreshes typically start around $10,000, while a full custom ensuite renovation can range from $20,000 to $40,000+. We provide a detailed, transparent quote after your free consultation.</p>
+      </details>
+      <details style="border: 1.5px solid rgba(0,86,179,0.15); border-radius: 14px; padding: 20px 24px;">
+        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--dark); cursor: pointer; list-style: none;">Do you handle permits for bathroom renovations?</summary>
+        <p style="margin-top: 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.7;">Yes. For projects that require permits in Oakville, we handle the process from start to finish so you don't have to worry about it.</p>
+      </details>
+      <details style="border: 1.5px solid rgba(0,86,179,0.15); border-radius: 14px; padding: 20px 24px;">
+        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--dark); cursor: pointer; list-style: none;">Can I use my bathroom during the renovation?</summary>
+        <p style="margin-top: 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.7;">In most cases, no. The bathroom will be out of service during the renovation. If you only have one bathroom, we'll work efficiently to minimize downtime and discuss scheduling options during your consultation.</p>
+      </details>
+      <details style="border: 1.5px solid rgba(0,86,179,0.15); border-radius: 14px; padding: 20px 24px;">
+        <summary style="font-weight: 600; font-size: 0.95rem; color: var(--dark); cursor: pointer; list-style: none;">Do you offer accessibility renovations?</summary>
+        <p style="margin-top: 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.7;">Yes. We specialize in barrier-free bathroom designs including grab bar installation, roll-in showers, and walk-in tub conversions for seniors and those with mobility needs.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ── FOOTER ──────────────────────────────────────── -->
-<footer>
+<footer id="footer">
   <div class="footer-grid">
     <div>
       <img src="swiftbath2.png" alt="Swiftbath Custom Renovation of Oakville" class="footer-logo-img" />
-      <p class="footer-desc">Oakville's trusted bathroom renovation specialists, delivering stunning ensuite, guest bath, and full bathroom remodels.</p>
+      <p class="footer-desc">Bathroom renovations in Oakville, built with care and finished to last.</p>
     </div>
     <div class="footer-col">
       <h4>Services</h4>
@@ -472,6 +599,7 @@
         <li><a href="#services">Vanity &amp; Fixture Upgrades</a></li>
         <li><a href="#services">Tile &amp; Flooring</a></li>
         <li><a href="#services">Ensuite &amp; Basement Baths</a></li>
+        <li><a href="#services">Accessibility &amp; Barrier-Free Renovations</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -493,7 +621,30 @@
   </div>
 </footer>
 
+<!-- ── LIGHTBOX ──────────────────────────────────────── -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img id="lightboxImg" src="" alt="" />
+</div>
+
 <script>
+  /* Lightbox */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.gallery-card').forEach(card => {
+    const img = card.querySelector('img');
+    if (!img) return;
+    card.style.cursor = 'zoom-in';
+    card.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
   /* Before/After slider */
   const baSlider = document.getElementById('baSlider');
   const baBeforeImg = document.getElementById('baBeforeImg');
