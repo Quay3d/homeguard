@@ -1,8 +1,7 @@
 const express = require('express');
 const twilio = require('twilio');
 const axios = require('axios');
-const fs = require('fs');
-const path = require('path');
+const { Redis } = require('@upstash/redis');
 
 const app = express();
 app.use(express.urlencoded({ extended: false }));
@@ -12,21 +11,29 @@ const TWILIO_ACCOUNT_SID = process.env.TWILIO_ACCOUNT_SID;
 const TWILIO_AUTH_TOKEN  = process.env.TWILIO_AUTH_TOKEN;
 const TWILIO_NUMBER      = process.env.TWILIO_NUMBER || '+16479308562';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const TELEGRAM_CHAT_ID   = process.env.TELEGRAM_CHAT_ID; // must be supergroup ID (negative number)
+const TELEGRAM_CHAT_ID   = process.env.TELEGRAM_CHAT_ID;
 
 const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
 
-const CONV_FILE = path.join(__dirname, 'conversations.json');
+const redis = new Redis({
+  url:   process.env.UPSTASH_REDIS_REST_URL,
+  token: process.env.UPSTASH_REDIS_REST_TOKEN,
+});
 
-function load() {
-  try { return JSON.parse(fs.readFileSync(CONV_FILE, 'utf8')); } catch { return {}; }
-}
-function save(data) {
-  try { fs.writeFileSync(CONV_FILE, JSON.stringify(data, null, 2)); } catch (e) { console.error('save error:', e.message); }
+async function getTopicId(phone) {
+  const id = await redis.hget('conversations', phone);
+  return id ? Number(id) : null;
 }
 
-// phone → topic ID
-let conversations = load();
+async function setTopicId(phone, topicId) {
+  await redis.hset('conversations', { [phone]: topicId });
+}
+
+async function getPhoneByTopic(topicId) {
+  const all = await redis.hgetall('conversations');
+  if (!all) return null;
+  return Object.keys(all).find(phone => Number(all[phone]) === topicId) || null;
+}
 
 async function tg(method, params) {
   const r = await axios.post(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, params);
@@ -34,11 +41,12 @@ async function tg(method, params) {
 }
 
 async function getOrCreateTopic(phone) {
-  if (conversations[phone]) return conversations[phone];
+  const existing = await getTopicId(phone);
+  if (existing) return existing;
   const topic = await tg('createForumTopic', { chat_id: TELEGRAM_CHAT_ID, name: phone });
-  conversations[phone] = topic.message_thread_id;
-  save(conversations);
-  return topic.message_thread_id;
+  const topicId = topic.message_thread_id;
+  await setTopicId(phone, topicId);
+  return topicId;
 }
 
 function sendToTopic(threadId, text) {
@@ -46,7 +54,7 @@ function sendToTopic(threadId, text) {
     chat_id: TELEGRAM_CHAT_ID,
     message_thread_id: threadId,
     text,
-    parse_mode: 'Markdown'
+    parse_mode: 'Markdown',
   });
 }
 
@@ -71,7 +79,7 @@ app.post('/telegram', async (req, res) => {
 
   if (msg && msg.text && !msg.text.startsWith('/') && msg.message_thread_id) {
     const threadId = msg.message_thread_id;
-    const toNumber = Object.keys(conversations).find(p => conversations[p] === threadId);
+    const toNumber = await getPhoneByTopic(threadId);
 
     if (toNumber) {
       try {
