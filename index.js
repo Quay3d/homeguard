@@ -109,6 +109,17 @@ app.post('/telegram', async (req, res) => {
       return res.sendStatus(200);
     }
 
+    // /note command — save a note, never sent to customer
+    if (text.startsWith('/note')) {
+      const note = text.slice(5).trim();
+      if (note) {
+        await sendToTopic(threadId, `🗒 Note: ${note}`);
+      } else {
+        await sendToTopic(threadId, '⚠️ Usage: /note your text here');
+      }
+      return res.sendStatus(200);
+    }
+
     // Regular text → SMS
     if (!text.startsWith('/')) {
       const toNumber = await getPhoneByTopic(threadId);
