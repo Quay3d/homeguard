@@ -47,6 +47,12 @@ async function getOrCreateTopic(phone) {
   const topic = await tg('createForumTopic', { chat_id: TELEGRAM_CHAT_ID, name: phone });
   const topicId = topic.message_thread_id;
   await setTopicId(phone, topicId);
+  await client.messages.create({
+    body: 'Hi! This is SwiftBath Oakville. We received your message and will get back to you shortly. Feel free to save this number for future use!',
+    from: TWILIO_NUMBER,
+    to: phone,
+  });
+  await sendToTopic(topicId, '✅ Intro message sent to customer');
   return topicId;
 }
 
