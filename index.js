@@ -131,17 +131,15 @@ app.get('/outbound', (req, res) => {
   );
 });
 
-// ── Missed call → Telegram notification ──
+// ── Missed call → Telegram topic ──
 app.post('/missed-call', async (req, res) => {
   const status = req.body.DialCallStatus;
   const from   = req.body.From;
 
   if (status === 'no-answer' || status === 'busy' || status === 'failed') {
     try {
-      await tg('sendMessage', {
-        chat_id: TELEGRAM_CHAT_ID,
-        text: `📵 Missed call from ${from} — call them back!`,
-      });
+      const threadId = await getOrCreateTopic(from);
+      await sendToTopic(threadId, `📵 Missed call — type /call to call back`);
     } catch (err) {
       console.error('Missed call notification error:', err.message);
     }
