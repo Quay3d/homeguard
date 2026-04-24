@@ -88,7 +88,7 @@ app.post('/telegram', async (req, res) => {
       if (toNumber) {
         try {
           await client.calls.create({
-            url: `https://swiftbath-bridge.onrender.com/outbound?to=${encodeURIComponent(toNumber)}`,
+            twiml: `<Response><Say>Connecting you to ${toNumber}</Say><Dial callerId="${TWILIO_NUMBER}">${toNumber}</Dial></Response>`,
             to: PERSONAL_NUMBER,
             from: TWILIO_NUMBER,
           });
@@ -124,12 +124,14 @@ app.post('/telegram', async (req, res) => {
 });
 
 // ── Outbound call TwiML — connects personal phone to customer ──
-app.get('/outbound', (req, res) => {
-  const to = req.query.to;
+function handleOutbound(req, res) {
+  const to = req.query.to || req.body.to;
   res.type('text/xml').send(
     `<Response><Say>Connecting you to ${to}</Say><Dial callerId="${TWILIO_NUMBER}">${to}</Dial></Response>`
   );
-});
+}
+app.get('/outbound', handleOutbound);
+app.post('/outbound', handleOutbound);
 
 // ── Missed call → Telegram topic ──
 app.post('/missed-call', async (req, res) => {
