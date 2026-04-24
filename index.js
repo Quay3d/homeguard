@@ -1,6 +1,8 @@
 const express = require('express');
 const twilio = require('twilio');
 const axios = require('axios');
+const fs = require('fs');
+const path = require('path');
 
 const app = express();
 app.use(express.urlencoded({ extended: false }));
@@ -8,81 +10,79 @@ app.use(express.json());
 
 const TWILIO_ACCOUNT_SID = process.env.TWILIO_ACCOUNT_SID;
 const TWILIO_AUTH_TOKEN  = process.env.TWILIO_AUTH_TOKEN;
-const TWILIO_NUMBER      = process.env.TWILIO_NUMBER      || '+16479308562';
+const TWILIO_NUMBER      = process.env.TWILIO_NUMBER || '+16479308562';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const TELEGRAM_CHAT_ID   = process.env.TELEGRAM_CHAT_ID;
+const TELEGRAM_CHAT_ID   = process.env.TELEGRAM_CHAT_ID; // must be supergroup ID (negative number)
 
 const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
 
-// Maps Telegram message ID -> customer phone number
-const conversations = {};
+const CONV_FILE = path.join(__dirname, 'conversations.json');
 
-// ── Incoming SMS from customer → forward to Telegram ──
+function load() {
+  try { return JSON.parse(fs.readFileSync(CONV_FILE, 'utf8')); } catch { return {}; }
+}
+function save(data) {
+  try { fs.writeFileSync(CONV_FILE, JSON.stringify(data, null, 2)); } catch (e) { console.error('save error:', e.message); }
+}
+
+// phone → topic ID
+let conversations = load();
+
+async function tg(method, params) {
+  const r = await axios.post(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, params);
+  return r.data.result;
+}
+
+async function getOrCreateTopic(phone) {
+  if (conversations[phone]) return conversations[phone];
+  const topic = await tg('createForumTopic', { chat_id: TELEGRAM_CHAT_ID, name: phone });
+  conversations[phone] = topic.message_thread_id;
+  save(conversations);
+  return topic.message_thread_id;
+}
+
+function sendToTopic(threadId, text) {
+  return tg('sendMessage', {
+    chat_id: TELEGRAM_CHAT_ID,
+    message_thread_id: threadId,
+    text,
+    parse_mode: 'Markdown'
+  });
+}
+
+// ── Incoming SMS → Telegram topic ──
 app.post('/sms', async (req, res) => {
   const from = req.body.From;
   const body = req.body.Body;
 
-  const text = `📱 *SwiftBath Oakville Lead*\nFrom: ${from}\n\n${body}`;
-
   try {
-    const response = await axios.post(
-      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-      { chat_id: TELEGRAM_CHAT_ID, text, parse_mode: 'Markdown' }
-    );
-    // Store which customer this Telegram message corresponds to
-    conversations[response.data.result.message_id] = from;
+    const threadId = await getOrCreateTopic(from);
+    await sendToTopic(threadId, body);
   } catch (err) {
-    console.error('Telegram send error:', err.message);
+    console.error('SMS→Telegram error:', err.message);
   }
 
-  // Empty TwiML response — don't send an auto-reply to customer
   res.type('text/xml').send('<Response></Response>');
 });
 
-// ── Reply in Telegram → send SMS back to customer ──
+// ── Telegram reply → SMS ──
 app.post('/telegram', async (req, res) => {
-  const update = req.body;
+  const msg = req.body.message;
 
-  if (update.message && update.message.text) {
-    const text     = update.message.text;
-    const replyTo  = update.message.reply_to_message;
-
-    // Ignore bot commands
-    if (text.startsWith('/')) return res.sendStatus(200);
-
-    // Figure out who to reply to
-    let toNumber = null;
-    if (replyTo && conversations[replyTo.message_id]) {
-      toNumber = conversations[replyTo.message_id];
-    } else {
-      // Fall back to most recent sender
-      const latest = Object.values(conversations).pop();
-      toNumber = latest || null;
-    }
+  if (msg && msg.text && !msg.text.startsWith('/') && msg.message_thread_id) {
+    const threadId = msg.message_thread_id;
+    const toNumber = Object.keys(conversations).find(p => conversations[p] === threadId);
 
     if (toNumber) {
       try {
-        await client.messages.create({
-          body: text,
-          from: TWILIO_NUMBER,
-          to: toNumber
-        });
-        await axios.post(
-          `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-          { chat_id: TELEGRAM_CHAT_ID, text: `✅ Sent to ${toNumber}` }
-        );
+        await client.messages.create({ body: msg.text, from: TWILIO_NUMBER, to: toNumber });
+        await sendToTopic(threadId, `✅ Sent to ${toNumber}`);
       } catch (err) {
-        console.error('Twilio send error:', err.message);
-        await axios.post(
-          `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-          { chat_id: TELEGRAM_CHAT_ID, text: `❌ Failed to send: ${err.message}` }
-        );
+        console.error('Telegram→SMS error:', err.message);
+        await sendToTopic(threadId, `❌ Failed: ${err.message}`);
       }
     } else {
-      await axios.post(
-        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-        { chat_id: TELEGRAM_CHAT_ID, text: '⚠️ No customer to reply to. Reply to a forwarded message.' }
-      );
+      await sendToTopic(threadId, '⚠️ No customer linked to this topic.');
     }
   }
 
