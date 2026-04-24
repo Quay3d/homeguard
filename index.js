@@ -12,6 +12,7 @@ const TWILIO_AUTH_TOKEN  = process.env.TWILIO_AUTH_TOKEN;
 const TWILIO_NUMBER      = process.env.TWILIO_NUMBER || '+16479308562';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID   = process.env.TELEGRAM_CHAT_ID;
+const PERSONAL_NUMBER    = process.env.PERSONAL_NUMBER || '+16472249004';
 
 const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
 
@@ -73,28 +74,61 @@ app.post('/sms', async (req, res) => {
   res.type('text/xml').send('<Response></Response>');
 });
 
-// ── Telegram reply → SMS ──
+// ── Telegram reply → SMS / /call command ──
 app.post('/telegram', async (req, res) => {
   const msg = req.body.message;
 
-  if (msg && msg.text && !msg.text.startsWith('/') && msg.message_thread_id) {
+  if (msg && msg.text && msg.message_thread_id) {
     const threadId = msg.message_thread_id;
-    const toNumber = await getPhoneByTopic(threadId);
+    const text = msg.text;
 
-    if (toNumber) {
-      try {
-        await client.messages.create({ body: msg.text, from: TWILIO_NUMBER, to: toNumber });
-        await sendToTopic(threadId, `✅ Sent to ${toNumber}`);
-      } catch (err) {
-        console.error('Telegram→SMS error:', err.message);
-        await sendToTopic(threadId, `❌ Failed: ${err.message}`);
+    // /call command — ring personal phone then connect to customer
+    if (text.startsWith('/call')) {
+      const toNumber = await getPhoneByTopic(threadId);
+      if (toNumber) {
+        try {
+          await client.calls.create({
+            url: `https://swiftbath-bridge.onrender.com/outbound?to=${encodeURIComponent(toNumber)}`,
+            to: PERSONAL_NUMBER,
+            from: TWILIO_NUMBER,
+          });
+          await sendToTopic(threadId, `📞 Calling you to connect to ${toNumber}…`);
+        } catch (err) {
+          console.error('Call error:', err.message);
+          await sendToTopic(threadId, `❌ Call failed: ${err.message}`);
+        }
+      } else {
+        await sendToTopic(threadId, '⚠️ No customer linked to this topic.');
       }
-    } else {
-      await sendToTopic(threadId, '⚠️ No customer linked to this topic.');
+      return res.sendStatus(200);
+    }
+
+    // Regular text → SMS
+    if (!text.startsWith('/')) {
+      const toNumber = await getPhoneByTopic(threadId);
+      if (toNumber) {
+        try {
+          await client.messages.create({ body: text, from: TWILIO_NUMBER, to: toNumber });
+          await sendToTopic(threadId, `✅ Sent to ${toNumber}`);
+        } catch (err) {
+          console.error('Telegram→SMS error:', err.message);
+          await sendToTopic(threadId, `❌ Failed: ${err.message}`);
+        }
+      } else {
+        await sendToTopic(threadId, '⚠️ No customer linked to this topic.');
+      }
     }
   }
 
   res.sendStatus(200);
+});
+
+// ── Outbound call TwiML — connects personal phone to customer ──
+app.get('/outbound', (req, res) => {
+  const to = req.query.to;
+  res.type('text/xml').send(
+    `<Response><Say>Connecting you to ${to}</Say><Dial callerId="${TWILIO_NUMBER}">${to}</Dial></Response>`
+  );
 });
 
 // ── Missed call → Telegram notification ──
