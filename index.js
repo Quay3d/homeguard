@@ -167,5 +167,7 @@ app.post('/missed-call', async (req, res) => {
   res.type('text/xml').send('<Response></Response>');
 });
 
+app.get('/', (req, res) => res.sendStatus(200));
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`SwiftBath bridge running on port ${PORT}`));
