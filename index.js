@@ -170,6 +170,28 @@ app.post('/missed-call', async (req, res) => {
     console.error('Call log error:', err.message);
   }
 
+  if (status !== 'completed') {
+    res.type('text/xml').send(`<Response>
+  <Say>You've reached SwiftBath Oakville. Please leave a message after the beep and we'll get back to you shortly.</Say>
+  <Record maxLength="120" playBeep="true" action="https://swiftbath-bridge.onrender.com/voicemail"/>
+</Response>`);
+  } else {
+    res.type('text/xml').send('<Response></Response>');
+  }
+});
+
+app.post('/voicemail', async (req, res) => {
+  const from         = req.body.From;
+  const recordingUrl = req.body.RecordingUrl;
+  const duration     = req.body.RecordingDuration;
+
+  try {
+    const threadId = await getOrCreateTopic(from);
+    await sendToTopic(threadId, `🎙 Voicemail (${duration}s): ${recordingUrl}`);
+  } catch (err) {
+    console.error('Voicemail error:', err.message);
+  }
+
   res.type('text/xml').send('<Response></Response>');
 });
 
