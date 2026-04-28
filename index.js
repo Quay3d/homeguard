@@ -173,6 +173,7 @@ app.post('/missed-call', async (req, res) => {
   if (status !== 'completed') {
     res.type('text/xml').send(`<Response>
   <Say>You've reached SwiftBath Oakville. Please leave a message after the beep and we'll get back to you shortly.</Say>
+  <Pause length="1"/>
   <Record maxLength="120" playBeep="true" action="https://swiftbath-bridge.onrender.com/voicemail"/>
 </Response>`);
   } else {
