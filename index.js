@@ -47,12 +47,16 @@ async function getOrCreateTopic(phone) {
   const topic = await tg('createForumTopic', { chat_id: TELEGRAM_CHAT_ID, name: phone });
   const topicId = topic.message_thread_id;
   await setTopicId(phone, topicId);
-  await client.messages.create({
-    body: 'Hi! This is SwiftBath Oakville. We received your message and will get back to you shortly. Feel free to save this number for future use!',
-    from: TWILIO_NUMBER,
-    to: phone,
-  });
-  await sendToTopic(topicId, '✅ Intro message sent to customer');
+  try {
+    await client.messages.create({
+      body: 'Hi! This is SwiftBath Oakville. We received your message and will get back to you shortly. Feel free to save this number for future use!',
+      from: TWILIO_NUMBER,
+      to: phone,
+    });
+    await sendToTopic(topicId, '✅ Intro message sent to customer');
+  } catch (err) {
+    await sendToTopic(topicId, `⚠️ Intro SMS failed (${err.message}) — reply manually`);
+  }
   return topicId;
 }
 
@@ -152,16 +156,18 @@ app.post('/outbound', handleOutbound);
 
 // ── Missed call → Telegram topic ──
 app.post('/missed-call', async (req, res) => {
-  const status = req.body.DialCallStatus;
-  const from   = req.body.From;
+  const status   = req.body.DialCallStatus;
+  const from     = req.body.From;
+  const duration = req.body.DialCallDuration;
 
-  if (status === 'no-answer' || status === 'busy' || status === 'failed') {
-    try {
-      const threadId = await getOrCreateTopic(from);
-      await sendToTopic(threadId, `📵 Missed call — type /call to call back`);
-    } catch (err) {
-      console.error('Missed call notification error:', err.message);
-    }
+  const emoji = status === 'completed' ? '📞' : '📵';
+  const label = status === 'completed' ? `Call — ${duration}s` : `Call attempt — ${status}`;
+
+  try {
+    const threadId = await getOrCreateTopic(from);
+    await sendToTopic(threadId, `${emoji} ${label}`);
+  } catch (err) {
+    console.error('Call log error:', err.message);
   }
 
   res.type('text/xml').send('<Response></Response>');
