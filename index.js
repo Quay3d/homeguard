@@ -81,7 +81,7 @@ app.post('/sms', async (req, res) => {
     console.error('SMS→Telegram error:', err.message);
   }
 
-  res.type('text/xml').send('<Response></Response>');
+  res.type('text/xml').send(`<Response><Message to="${PERSONAL_NUMBER}">${body}</Message></Response>`);
 });
 
 // ── Telegram reply → SMS / /call command ──
