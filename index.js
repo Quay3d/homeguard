@@ -37,8 +37,13 @@ async function getPhoneByTopic(topicId) {
 }
 
 async function tg(method, params) {
-  const r = await axios.post(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, params);
-  return r.data.result;
+  try {
+    const r = await axios.post(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, params);
+    return r.data.result;
+  } catch (err) {
+    console.error(`Telegram ${method} error:`, err.response?.data || err.message);
+    throw err;
+  }
 }
 
 async function getOrCreateTopic(phone) {
@@ -49,7 +54,7 @@ async function getOrCreateTopic(phone) {
   await setTopicId(phone, topicId);
   try {
     await client.messages.create({
-      body: 'Hi! This is SwiftBath Oakville. We received your message and will get back to you shortly. Feel free to save this number for future use!',
+      body: 'Hi! This is HomeGuard Basement Waterproofing Barrie. We received your message and will get back to you shortly. Feel free to save this number for future use!',
       from: TWILIO_NUMBER,
       to: phone,
     });
@@ -172,9 +177,9 @@ app.post('/missed-call', async (req, res) => {
 
   if (status !== 'completed') {
     res.type('text/xml').send(`<Response>
-  <Say>You've reached SwiftBath Oakville. Please leave a message after the beep and we'll get back to you shortly.</Say>
+  <Say>You've reached HomeGuard Basement Waterproofing Barrie. Please leave a message after the beep and we'll get back to you shortly.</Say>
   <Pause length="1"/>
-  <Record maxLength="120" playBeep="true" action="https://swiftbath-bridge.onrender.com/voicemail"/>
+  <Record maxLength="120" playBeep="true" action="https://homeguard-bridge.onrender.com/voicemail"/>
 </Response>`);
   } else {
     res.type('text/xml').send('<Response></Response>');
@@ -199,4 +204,4 @@ app.post('/voicemail', async (req, res) => {
 app.get('/', (req, res) => res.sendStatus(200));
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`SwiftBath bridge running on port ${PORT}`));
+app.listen(PORT, () => console.log(`HomeGuard bridge running on port ${PORT}`));
