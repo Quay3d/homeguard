@@ -13,6 +13,7 @@ const TWILIO_NUMBER      = process.env.TWILIO_NUMBER || '+16479308562';
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const TELEGRAM_CHAT_ID   = process.env.TELEGRAM_CHAT_ID;
 const PERSONAL_NUMBER    = process.env.PERSONAL_NUMBER || '+16472249004';
+const REDIS_NAMESPACE    = process.env.REDIS_NAMESPACE || 'default';
 
 const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
 
@@ -21,17 +22,19 @@ const redis = new Redis({
   token: process.env.UPSTASH_REDIS_REST_TOKEN,
 });
 
+const REDIS_KEY = `conversations:${REDIS_NAMESPACE}`;
+
 async function getTopicId(phone) {
-  const id = await redis.hget('conversations', phone);
+  const id = await redis.hget(REDIS_KEY, phone);
   return id ? Number(id) : null;
 }
 
 async function setTopicId(phone, topicId) {
-  await redis.hset('conversations', { [phone]: topicId });
+  await redis.hset(REDIS_KEY, { [phone]: topicId });
 }
 
 async function getPhoneByTopic(topicId) {
-  const all = await redis.hgetall('conversations');
+  const all = await redis.hgetall(REDIS_KEY);
   if (!all) return null;
   return Object.keys(all).find(phone => Number(all[phone]) === topicId) || null;
 }
@@ -179,7 +182,7 @@ app.post('/missed-call', async (req, res) => {
     res.type('text/xml').send(`<Response>
   <Say>You've reached HomeGuard Basement Waterproofing Barrie. Please leave a message after the beep and we'll get back to you shortly.</Say>
   <Pause length="1"/>
-  <Record maxLength="120" playBeep="true" action="https://homeguard-bridge.onrender.com/voicemail"/>
+  <Record maxLength="120" playBeep="true" action="https://homeguard-sn3z.onrender.com/voicemail"/>
 </Response>`);
   } else {
     res.type('text/xml').send('<Response></Response>');
